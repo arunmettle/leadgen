@@ -1,0 +1,145 @@
+<%= form_with model: @profile, url: profile_path, method: :patch, data: { turbo: false }, html: { multipart: true }, class: "space-y-6" do |f| %>
+  <% if @profile.errors.any? %>
+    <div class="rounded-lg border border-rose-100 bg-rose-50 px-4 py-3 text-rose-700">
+      <div class="font-semibold mb-2"><%= pluralize(@profile.errors.count, "error") %> prevented this profile from saving:</div>
+      <ul class="list-disc list-inside space-y-1">
+        <% @profile.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="flex items-center gap-4">
+    <div class="h-28 w-28 rounded-full border border-slate-200 overflow-hidden bg-slate-100 flex items-center justify-center">
+      <% if @profile.profile_photo.attached? %>
+        <%= image_tag @profile.profile_photo.variant(resize_to_fill: [128, 128]).processed, id: "profile_photo_preview", class: "h-full w-full object-cover" %>
+      <% else %>
+        <div id="profile_photo_placeholder" class="h-full w-full flex items-center justify-center text-slate-400">Add</div>
+        <img id="profile_photo_preview" class="hidden h-full w-full object-cover" alt="Profile preview">
+      <% end %>
+    </div>
+    <div>
+      <p class="text-sm text-slate-600 mb-2">Profile photo</p>
+      <%= f.file_field :profile_photo, id: "profile_photo_input", class: "block text-sm text-slate-700" %>
+    </div>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <%= f.label :display_name, class: "block text-sm font-medium text-slate-700" %>
+      <%= f.text_field :display_name, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200", required: true %>
+    </div>
+    <div>
+      <%= f.label :tagline, class: "block text-sm font-medium text-slate-700" %>
+      <%= f.text_field :tagline, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <%= f.label :slug, "Profile URL slug", class: "block text-sm font-medium text-slate-700" %>
+      <%= f.text_field :slug, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+      <p class="text-xs text-slate-500 mt-1">
+        Public profile link will be
+        <% preview_slug = @profile.slug.presence || "your-slug" %>
+        <%= link_to "/a/#{preview_slug}", public_profile_link(preview_slug), class: "text-slate-700 underline hover:text-slate-900" if @profile.slug.present? %>
+        <% unless @profile.slug.present? %>
+          /a/<%= preview_slug %>
+        <% end %>
+      </p>
+    </div>
+    <div>
+      <%= f.label :primary_funnel_id, "Primary funnel", class: "block text-sm font-medium text-slate-700" %>
+      <%= f.collection_select :primary_funnel_id, current_user.funnels, :id, :title, { include_blank: true }, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+      <p class="text-xs text-slate-500 mt-1">Choose the main funnel to feature on your profile.</p>
+    </div>
+  </div>
+
+  <div>
+    <%= f.label :primary_cta_text, "Primary CTA button text", class: "block text-sm font-medium text-slate-700" %>
+    <%= f.text_field :primary_cta_text, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200", placeholder: "Book a call", required: @profile.primary_funnel_id.present? %>
+    <p class="text-xs text-slate-500 mt-1">Shown on your public profile if a primary funnel is selected.</p>
+  </div>
+
+  <div>
+    <%= f.label :bio, class: "block text-sm font-medium text-slate-700" %>
+    <%= f.text_area :bio, rows: 4, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <%= f.label :phone_number, class: "block text-sm font-medium text-slate-700" %>
+      <%= f.text_field :phone_number, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= f.label :email, "Public email", class: "block text-sm font-medium text-slate-700" %>
+      <%= f.email_field :email, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <%= f.label :website_url, class: "block text-sm font-medium text-slate-700" %>
+      <%= f.url_field :website_url, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= f.label :office_address, class: "block text-sm font-medium text-slate-700" %>
+      <%= f.text_field :office_address, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <%= f.label :license_number, class: "block text-sm font-medium text-slate-700" %>
+      <%= f.text_field :license_number, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= f.label :service_areas, class: "block text-sm font-medium text-slate-700" %>
+      <%= f.text_field :service_areas, placeholder: "Springfield, Ipswich, Brisbane Southside", class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-3">
+    <div>
+      <%= f.label :facebook_url, class: "block text-sm font-medium text-slate-700" %>
+      <%= f.url_field :facebook_url, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= f.label :instagram_url, class: "block text-sm font-medium text-slate-700" %>
+      <%= f.url_field :instagram_url, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= f.label :linkedin_url, class: "block text-sm font-medium text-slate-700" %>
+      <%= f.url_field :linkedin_url, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+  </div>
+
+  <label class="inline-flex items-center gap-2 text-sm text-slate-700">
+    <%= f.check_box :is_public, class: "rounded border-slate-300 text-slate-700 focus:ring-slate-400" %>
+    Show my profile publicly
+  </label>
+
+  <div class="flex justify-end">
+    <%= f.submit "Save profile", class: "inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-white font-semibold shadow-sm hover:bg-slate-800 transition" %>
+  </div>
+<% end %>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const input = document.getElementById("profile_photo_input");
+    const preview = document.getElementById("profile_photo_preview");
+    const placeholder = document.getElementById("profile_photo_placeholder");
+    if (!input || !preview) return;
+
+    input.addEventListener("change", (event) => {
+      const [file] = event.target.files;
+      if (!file) return;
+      const objectUrl = URL.createObjectURL(file);
+      preview.src = objectUrl;
+      preview.classList.remove("hidden");
+      if (placeholder) placeholder.classList.add("hidden");
+      preview.onload = () => URL.revokeObjectURL(objectUrl);
+    });
+  });
+</script>

@@ -1,0 +1,51 @@
+<div class="max-w-4xl mx-auto space-y-6">
+  <div class="flex items-center justify-between">
+    <nav class="text-sm text-slate-600 flex items-center gap-2">
+      <%= link_to "Funnels", funnels_path, class: "hover:text-slate-900" %>
+      <span>/</span>
+      <span class="text-slate-900 font-semibold"><%= @funnel.title %></span>
+    </nav>
+    <%= link_to "Back", funnels_path, class: "inline-flex items-center rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:text-slate-900 hover:border-slate-300 transition" %>
+  </div>
+
+  <div class="flex items-center justify-between">
+    <div>
+      <p class="text-sm uppercase tracking-widest text-slate-500">Funnel steps</p>
+      <h1 class="text-3xl font-semibold text-slate-900"><%= @funnel.title %></h1>
+      <p class="text-slate-600 mt-1"><%= @funnel.description %></p>
+    </div>
+    <div class="flex items-center gap-3">
+      <%= link_to "Preview", public_funnel_step_link(@funnel, @funnel.funnel_steps.minimum(:position) || 1, preview: 1), target: "_blank", rel: "noopener", class: "inline-flex items-center rounded-lg bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-200 transition" %>
+      <%= link_to "Add section/step", new_funnel_funnel_step_path(@funnel), class: "inline-flex items-center rounded-lg bg-slate-900 px-4 py-2 text-white font-semibold shadow-sm hover:bg-slate-800 transition" %>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100">
+    <% if @funnel_steps.any? %>
+      <ul class="divide-y divide-slate-100">
+        <% @funnel_steps.each do |step| %>
+          <li class="p-4 flex items-start justify-between gap-4">
+            <div class="flex-1 space-y-1">
+              <p class="text-xs uppercase tracking-widest text-slate-500">Position <%= step.position %></p>
+              <p class="text-lg font-semibold text-slate-900"><%= step.title %></p>
+              <p class="text-sm text-slate-600"><%= step.description.presence || "No description" %></p>
+              <p class="text-xs text-slate-500">Fields: <%= step.form_fields.count %> (aim for ~4 per step)</p>
+            </div>
+            <div class="flex items-center gap-2 text-sm">
+              <% if step != @funnel_steps.first %>
+                <%= button_to "Move up", move_up_funnel_funnel_step_path(@funnel, step), method: :post, class: "rounded-md bg-slate-100 px-3 py-1 font-semibold text-slate-800 hover:bg-slate-200 transition" %>
+              <% end %>
+              <% if step != @funnel_steps.last %>
+                <%= button_to "Move down", move_down_funnel_funnel_step_path(@funnel, step), method: :post, class: "rounded-md bg-slate-100 px-3 py-1 font-semibold text-slate-800 hover:bg-slate-200 transition" %>
+              <% end %>
+              <%= link_to "Edit", edit_funnel_funnel_step_path(@funnel, step), class: "rounded-md bg-slate-100 px-3 py-1 font-semibold text-slate-800 hover:bg-slate-200 transition" %>
+              <%= button_to "Delete", funnel_funnel_step_path(@funnel, step), method: :delete, data: { confirm: "Delete this step?" }, class: "rounded-md bg-rose-100 px-3 py-1 font-semibold text-rose-700 hover:bg-rose-200 transition" %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <div class="p-6 text-center text-slate-500">No steps yet.</div>
+    <% end %>
+  </div>
+</div>

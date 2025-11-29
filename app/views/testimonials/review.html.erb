@@ -1,0 +1,29 @@
+<div class="max-w-4xl mx-auto space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <p class="text-sm uppercase tracking-widest text-slate-500">Testimonials</p>
+      <h1 class="text-3xl font-semibold text-slate-900">Pending testimonials</h1>
+      <p class="text-slate-600 mt-1">Review incoming feedback before publishing.</p>
+    </div>
+    <%= link_to "Back", profile_testimonials_path, class: "text-sm text-slate-600 hover:text-slate-900" %>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100">
+    <% if @testimonials.any? %>
+      <ul class="divide-y divide-slate-100">
+        <% @testimonials.each do |testimonial| %>
+          <li class="p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="text-sm font-semibold text-slate-800"><%= testimonial.client_name.presence || "Client" %></div>
+              <div class="text-amber-500 text-sm"><%= render_stars(testimonial.rating) %></div>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed"><%= testimonial.body.to_s.truncate(160) %></p>
+            <%= link_to "View & decide", edit_profile_testimonial_path(testimonial), class: "inline-flex items-center rounded-lg bg-slate-900 px-3 py-1.5 text-white text-sm font-semibold hover:bg-slate-800 transition" %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <div class="p-6 text-center text-slate-500">No pending testimonials.</div>
+    <% end %>
+  </div>
+</div>

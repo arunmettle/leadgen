@@ -1,0 +1,53 @@
+<div class="max-w-4xl mx-auto space-y-6">
+  <div class="flex items-center justify-between">
+    <nav class="text-sm text-slate-600 flex items-center gap-2">
+      <%= link_to "Funnels", funnels_path, class: "hover:text-slate-900" %>
+      <span>/</span>
+      <span class="text-slate-900 font-semibold">Edit</span>
+    </nav>
+    <%= link_to "Back", funnels_path, class: "inline-flex items-center rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:text-slate-900 hover:border-slate-300 transition" %>
+  </div>
+
+  <div>
+    <p class="text-sm uppercase tracking-widest text-slate-500">Funnels</p>
+    <h1 class="text-3xl font-semibold text-slate-900">Edit funnel</h1>
+    <p class="text-slate-600 mt-1">Update details and questions.</p>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 space-y-8">
+    <%= form_with model: @funnel, url: funnel_path(@funnel), method: :patch, data: { turbo: false }, class: "space-y-8" do |f| %>
+      <% if @funnel.errors.any? %>
+        <div class="rounded-lg border border-rose-100 bg-rose-50 px-4 py-3 text-rose-700">
+          <div class="font-semibold mb-2"><%= pluralize(@funnel.errors.count, "error") %> prevented this funnel from saving:</div>
+          <ul class="list-disc list-inside space-y-1">
+            <% @funnel.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <%= f.label :title, class: "block text-sm font-medium text-slate-700" %>
+          <%= f.text_field :title, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200", required: true %>
+        </div>
+        <div>
+          <%= f.label :public_slug, class: "block text-sm font-medium text-slate-700" %>
+          <%= f.text_field :public_slug, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+          <p class="text-xs text-slate-500 mt-1">Public link: /f/<%= @funnel.public_slug %></p>
+        </div>
+      </div>
+
+      <div>
+        <%= f.label :description, class: "block text-sm font-medium text-slate-700" %>
+        <%= f.text_area :description, rows: 3, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <%= link_to "Back", funnels_path, class: "text-sm text-slate-600 hover:text-slate-900" %>
+        <%= f.submit "Save changes", class: "inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-white font-semibold shadow-sm hover:bg-slate-800 transition" %>
+      </div>
+    <% end %>
+  </div>
+</div>

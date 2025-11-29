@@ -1,0 +1,56 @@
+<div class="max-w-5xl mx-auto grid gap-8 lg:grid-cols-[280px,1fr] items-start">
+  <div class="relative">
+    <div class="absolute inset-4 rounded-2xl bg-gradient-to-br from-slate-900/10 to-slate-200/20 blur-2xl"></div>
+    <div class="relative bg-white rounded-2xl shadow-lg border border-slate-100 p-6 flex flex-col items-center gap-4">
+      <% if @profile.profile_photo.attached? %>
+        <%= image_tag @profile.profile_photo.variant(resize_to_fill: [220, 220]).processed, class: "h-56 w-56 rounded-2xl object-cover border border-slate-200" %>
+      <% else %>
+        <div class="h-56 w-56 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 border border-slate-200">No photo</div>
+      <% end %>
+      <div class="text-center">
+        <h1 class="text-2xl font-semibold text-slate-900"><%= @profile.display_name %></h1>
+        <p class="text-slate-600"><%= @profile.tagline %></p>
+      </div>
+      <div class="w-full space-y-2 text-sm text-slate-700">
+        <% if @profile.phone_number.present? %>
+          <p class="flex items-center gap-2"><span class="font-semibold">Phone:</span> <%= @profile.phone_number %></p>
+        <% end %>
+        <% public_email = @profile.email.presence || @user.email %>
+        <% if public_email.present? %>
+          <p class="flex items-center gap-2"><span class="font-semibold">Email:</span> <%= mail_to public_email %></p>
+        <% end %>
+        <% if @profile.website_url.present? %>
+          <p class="flex items-center gap-2"><span class="font-semibold">Website:</span> <a href="<%= @profile.website_url %>" class="text-slate-900 font-semibold hover:underline" target="_blank" rel="noopener">Visit</a></p>
+        <% end %>
+        <% if @profile.office_address.present? %>
+          <p class="flex items-center gap-2"><span class="font-semibold">Office:</span> <%= @profile.office_address %></p>
+        <% end %>
+      </div>
+      <div class="flex flex-wrap gap-2 justify-center">
+        <% { "Facebook" => @profile.facebook_url, "Instagram" => @profile.instagram_url, "LinkedIn" => @profile.linkedin_url }.each do |name, url| %>
+          <% if url.present? %>
+            <a href="<%= url %>" class="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-800 hover:bg-slate-200 transition" target="_blank" rel="noopener"><%= name %></a>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="space-y-6">
+    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+      <h2 class="text-xl font-semibold text-slate-900">About</h2>
+      <p class="mt-2 text-slate-700 leading-relaxed"><%= @profile.bio.presence || "This agent hasn't added a bio yet." %></p>
+    </div>
+
+    <div class="grid gap-4 lg:grid-cols-2">
+      <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+        <p class="text-sm uppercase tracking-widest text-slate-500">License</p>
+        <p class="mt-2 text-lg font-semibold text-slate-900"><%= @profile.license_number.presence || "Not provided" %></p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+        <p class="text-sm uppercase tracking-widest text-slate-500">Service areas</p>
+        <p class="mt-2 text-lg font-semibold text-slate-900"><%= @profile.service_areas.presence || "Not provided" %></p>
+      </div>
+    </div>
+  </div>
+</div>

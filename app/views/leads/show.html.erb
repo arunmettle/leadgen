@@ -1,0 +1,51 @@
+<div class="max-w-4xl mx-auto space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <p class="text-sm uppercase tracking-widest text-slate-500">Lead</p>
+      <h1 class="text-3xl font-semibold text-slate-900"><%= @lead.name.presence || "Lead ##{@lead.id}" %></h1>
+      <p class="text-slate-600 mt-1">Funnel: <%= @lead.funnel.title %></p>
+    </div>
+    <%= link_to "Back", leads_path, class: "text-sm text-slate-600 hover:text-slate-900" %>
+  </div>
+
+  <div class="rounded-2xl border border-slate-100 bg-white shadow-sm p-6 space-y-3">
+    <div class="flex items-center gap-3">
+      <div class="rounded-full bg-slate-900 px-3 py-1 text-sm font-semibold text-white">AI Score: <%= @lead.score || "—" %></div>
+      <% if @lead.summary.present? %>
+        <div class="text-sm text-slate-700"><%= @lead.summary %></div>
+      <% else %>
+        <div class="text-sm text-slate-500">No AI summary yet.</div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="rounded-2xl border border-slate-100 bg-white shadow-sm p-6">
+    <h2 class="text-xl font-semibold text-slate-900 mb-4">Details</h2>
+    <dl class="grid gap-3 sm:grid-cols-2 text-sm text-slate-700">
+      <div>
+        <dt class="font-semibold text-slate-800">Email</dt>
+        <dd class="mt-1"><%= @lead.email %></dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-slate-800">Phone</dt>
+        <dd class="mt-1"><%= @lead.phone.presence || "—" %></dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-slate-800">Created</dt>
+        <dd class="mt-1"><%= @lead.created_at.to_fs(:long) %></dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="rounded-2xl border border-slate-100 bg-white shadow-sm p-6 space-y-4">
+    <h2 class="text-xl font-semibold text-slate-900">Answers</h2>
+    <div class="space-y-3">
+      <% @answers.each do |answer| %>
+        <div class="rounded-lg border border-slate-100 bg-slate-50 p-3">
+          <p class="text-sm font-semibold text-slate-800"><%= answer.question.body %></p>
+          <p class="text-sm text-slate-700 mt-1"><%= answer.value.presence || "—" %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,146 @@
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <p class="text-sm uppercase tracking-widest text-slate-300">Admin</p>
+      <h1 class="text-3xl font-semibold text-white">Edit agent</h1>
+      <p class="text-slate-200 mt-1"><%= @user.email %></p>
+    </div>
+    <%= link_to "Back", admin_agents_path, class: "rounded-lg bg-white/10 px-4 py-2 text-slate-50 font-semibold hover:bg-white/20 transition" %>
+  </div>
+
+  <div class="bg-slate-800/60 border border-white/10 rounded-xl shadow-lg p-6">
+    <%= form_with model: [:admin, @user], url: admin_agent_path(@user), method: :patch, data: { turbo: false }, html: { multipart: true }, class: "space-y-6" do |f| %>
+      <% if @user.errors.any? %>
+        <div class="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-rose-700">
+          <div class="font-semibold mb-2"><%= pluralize(@user.errors.count, "error") %> prevented this agent from saving:</div>
+          <ul class="list-disc list-inside space-y-1">
+            <% @user.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div>
+          <%= f.label :email, class: "block text-sm font-medium text-slate-100" %>
+          <%= f.email_field :email, class: "mt-1 w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-slate-50 shadow-sm focus:border-white/40 focus:ring-2 focus:ring-white/30" %>
+        </div>
+        <div>
+          <%= f.label :role, class: "block text-sm font-medium text-slate-100" %>
+          <%= f.select :role, User.roles.keys.map { |r| [r.titleize, r] }, {}, class: "mt-1 w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-slate-50 shadow-sm focus:border-white/40 focus:ring-2 focus:ring-white/30" %>
+        </div>
+        <div class="flex items-end">
+          <label class="inline-flex items-center gap-2 text-sm text-slate-100">
+            <%= f.check_box :active, class: "rounded border-white/30 bg-white/10 text-white focus:ring-white/40" %>
+            Active
+          </label>
+        </div>
+      </div>
+
+      <% @user.profile ||= @user.build_profile %>
+      <%= f.fields_for :profile do |pf| %>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <%= pf.label :display_name, class: "block text-sm font-medium text-slate-100" %>
+            <%= pf.text_field :display_name, class: "mt-1 w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-slate-50 shadow-sm focus:border-white/40 focus:ring-2 focus:ring-white/30", required: true %>
+          </div>
+          <div>
+            <%= pf.label :tagline, class: "block text-sm font-medium text-slate-100" %>
+            <%= pf.text_field :tagline, class: "mt-1 w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-slate-50 shadow-sm focus:border-white/40 focus:ring-2 focus:ring-white/30" %>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <%= pf.label :slug, "Profile URL slug", class: "block text-sm font-medium text-slate-100" %>
+            <%= pf.text_field :slug, class: "mt-1 w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-slate-50 shadow-sm focus:border-white/40 focus:ring-2 focus:ring-white/30" %>
+            <p class="text-xs text-slate-300 mt-1">Public profile link will be /a/<%= @user.profile&.slug.presence || "your-slug" %></p>
+          </div>
+          <div>
+            <%= pf.label :primary_funnel_id, "Primary funnel", class: "block text-sm font-medium text-slate-100" %>
+            <%= pf.collection_select :primary_funnel_id, @user.funnels, :id, :title, { include_blank: true }, class: "mt-1 w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-slate-50 shadow-sm focus:border-white/40 focus:ring-2 focus:ring-white/30" %>
+          </div>
+        </div>
+
+        <div>
+          <%= pf.label :primary_cta_text, "Primary CTA button text", class: "block text-sm font-medium text-slate-100" %>
+          <%= pf.text_field :primary_cta_text, class: "mt-1 w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-slate-50 shadow-sm focus:border-white/40 focus:ring-2 focus:ring-white/30", placeholder: "Book a call" %>
+          <p class="text-xs text-slate-300 mt-1">Shown on the public profile when a primary funnel is set.</p>
+        </div>
+
+        <div>
+          <%= pf.label :bio, class: "block text-sm font-medium text-slate-100" %>
+          <%= pf.text_area :bio, rows: 4, class: "mt-1 w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-slate-50 shadow-sm focus:border-white/40 focus:ring-2 focus:ring-white/30" %>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <%= pf.label :phone_number, class: "block text-sm font-medium text-slate-100" %>
+            <%= pf.text_field :phone_number, class: "mt-1 w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-slate-50 shadow-sm focus:border-white/40 focus:ring-2 focus:ring-white/30" %>
+          </div>
+          <div>
+            <%= pf.label :email, "Public email", class: "block text-sm font-medium text-slate-100" %>
+            <%= pf.email_field :email, class: "mt-1 w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-slate-50 shadow-sm focus:border-white/40 focus:ring-2 focus:ring-white/30" %>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <%= pf.label :website_url, class: "block text-sm font-medium text-slate-100" %>
+            <%= pf.url_field :website_url, class: "mt-1 w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-slate-50 shadow-sm focus:border-white/40 focus:ring-2 focus:ring-white/30" %>
+          </div>
+          <div>
+            <%= pf.label :office_address, class: "block text-sm font-medium text-slate-100" %>
+            <%= pf.text_field :office_address, class: "mt-1 w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-slate-50 shadow-sm focus:border-white/40 focus:ring-2 focus:ring-white/30" %>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <%= pf.label :license_number, class: "block text-sm font-medium text-slate-100" %>
+            <%= pf.text_field :license_number, class: "mt-1 w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-slate-50 shadow-sm focus:border-white/40 focus:ring-2 focus:ring-white/30" %>
+          </div>
+          <div>
+            <%= pf.label :service_areas, class: "block text-sm font-medium text-slate-100" %>
+            <%= pf.text_field :service_areas, class: "mt-1 w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-slate-50 shadow-sm focus:border-white/40 focus:ring-2 focus:ring-white/30" %>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div>
+            <%= pf.label :facebook_url, class: "block text-sm font-medium text-slate-100" %>
+            <%= pf.url_field :facebook_url, class: "mt-1 w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-slate-50 shadow-sm focus:border-white/40 focus:ring-2 focus:ring-white/30" %>
+          </div>
+          <div>
+            <%= pf.label :instagram_url, class: "block text-sm font-medium text-slate-100" %>
+            <%= pf.url_field :instagram_url, class: "mt-1 w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-slate-50 shadow-sm focus:border-white/40 focus:ring-2 focus:ring-white/30" %>
+          </div>
+          <div>
+            <%= pf.label :linkedin_url, class: "block text-sm font-medium text-slate-100" %>
+            <%= pf.url_field :linkedin_url, class: "mt-1 w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-slate-50 shadow-sm focus:border-white/40 focus:ring-2 focus:ring-white/30" %>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <label class="inline-flex items-center gap-2 text-sm text-slate-100">
+            <%= pf.check_box :is_public, class: "rounded border-white/30 bg-white/10 text-white focus:ring-white/40" %>
+            Show profile publicly
+          </label>
+          <div class="flex items-center gap-3">
+            <% if @user.profile&.profile_photo&.attached? %>
+              <%= image_tag @user.profile.profile_photo.variant(resize_to_fill: [56, 56]).processed, class: "h-14 w-14 rounded-full object-cover border border-white/10" %>
+            <% else %>
+              <div class="h-14 w-14 rounded-full bg-white/10 flex items-center justify-center text-slate-200 border border-white/10">No photo</div>
+            <% end %>
+            <%= pf.file_field :profile_photo, class: "text-sm text-slate-100" %>
+          </div>
+        </div>
+      <% end %>
+
+      <div class="flex justify-end">
+        <%= f.submit "Save changes", class: "inline-flex items-center justify-center rounded-lg bg-white/90 px-4 py-2 text-slate-900 font-semibold shadow-sm hover:bg-white transition" %>
+      </div>
+    <% end %>
+  </div>
+</div>

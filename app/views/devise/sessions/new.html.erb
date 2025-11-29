@@ -1,0 +1,49 @@
+<div class="grid gap-6 lg:grid-cols-2 items-stretch">
+  <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-8 flex flex-col justify-center">
+    <div class="mb-6">
+      <p class="text-sm uppercase tracking-widest text-slate-500">Welcome back</p>
+      <h1 class="text-3xl font-semibold text-slate-900">Log in to Leadgen</h1>
+      <p class="text-slate-600 mt-1">Access your workspace.</p>
+    </div>
+
+    <%= form_with scope: resource_name, url: session_path(resource_name), data: { turbo: false }, class: "space-y-5" do |f| %>
+      <% if flash.alert.present? %>
+        <div class="rounded-lg border border-rose-100 bg-rose-50 px-4 py-3 text-rose-700"><%= flash.alert %></div>
+      <% end %>
+
+      <div class="space-y-2">
+        <%= f.label :email, class: "block text-sm font-medium text-slate-700" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", required: true, class: "w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+      </div>
+
+      <div class="space-y-2">
+        <%= f.label :password, class: "block text-sm font-medium text-slate-700" %>
+        <%= f.password_field :password, autocomplete: "current-password", required: true, class: "w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+      </div>
+
+      <% if devise_mapping.rememberable? %>
+        <label class="inline-flex items-center gap-2 text-sm text-slate-700">
+          <%= f.check_box :remember_me, class: "rounded border-slate-300 text-slate-700 focus:ring-slate-400" %>
+          Remember me
+        </label>
+      <% end %>
+
+      <div class="flex items-center justify-between">
+        <% if devise_mapping.recoverable? %>
+          <%= link_to "Forgot your password?", new_password_path(resource_name), class: "text-sm text-slate-600 hover:text-slate-900" %>
+        <% end %>
+        <%= f.submit "Log in", class: "inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-white font-semibold shadow-sm hover:bg-slate-800 transition" %>
+      </div>
+    <% end %>
+
+    <div class="mt-4 text-sm text-slate-600">
+      New here?
+      <%= link_to "Create an account", new_registration_path(resource_name), class: "text-slate-900 font-semibold hover:underline" %>
+    </div>
+  </div>
+
+  <div class="hidden lg:block relative">
+    <div class="absolute inset-4 rounded-2xl bg-gradient-to-br from-slate-900/20 to-slate-900/5 blur-2xl"></div>
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80" alt="Scenic placeholder" class="relative rounded-2xl h-full w-full object-cover shadow-xl border border-slate-100" />
+  </div>
+</div>

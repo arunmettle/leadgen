@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Leadgen Admin" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { display: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"] },
+            colors: { primary: "#0f172a" },
+          },
+        },
+      };
+    </script>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body class="bg-slate-900 text-slate-50 min-h-screen font-display">
+    <div class="max-w-6xl mx-auto px-6 py-8">
+      <header class="flex items-center justify-between mb-8">
+        <div class="text-2xl font-semibold tracking-tight text-white">Leadgen Admin</div>
+        <div class="flex items-center gap-4 text-sm">
+          <nav class="hidden sm:flex items-center gap-3 text-slate-200">
+            <%= link_to "Dashboard", dashboard_path, class: "hover:text-white" %>
+            <%= link_to "Agents", admin_agents_path, class: "hover:text-white" %>
+            <%= link_to "Funnels", funnels_path, class: "hover:text-white" %>
+            <%= link_to "My Profile", profile_path, class: "hover:text-white" %>
+            <%= link_to profile_testimonials_path, class: "hover:text-white relative" do %>
+              <span>Testimonials</span>
+              <% if pending_testimonials_count.positive? %>
+                <span class="ml-1 inline-flex items-center justify-center rounded-full bg-amber-200/50 px-2 py-0.5 text-[11px] font-semibold text-amber-100"><%= pending_testimonials_count %></span>
+              <% end %>
+            <% end %>
+          </nav>
+          <span class="text-slate-200"><%= current_user.email %></span>
+          <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "rounded-md bg-white/10 px-3 py-2 text-slate-50 hover:bg-white/20 transition" %>
+        </div>
+      </header>
+
+      <% if notice.present? %>
+        <div class="mb-4 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-emerald-100"><%= notice %></div>
+      <% end %>
+      <% if alert.present? %>
+        <div class="mb-4 rounded-md border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-amber-100"><%= alert %></div>
+      <% end %>
+
+      <main class="bg-slate-800/60 border border-white/10 shadow-lg rounded-xl p-6">
+        <%= yield %>
+      </main>
+    </div>
+  </body>
+</html>

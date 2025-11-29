@@ -1,0 +1,67 @@
+<div class="grid gap-6 lg:grid-cols-2 items-stretch">
+  <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-8 flex flex-col justify-center">
+    <div class="mb-6">
+      <p class="text-sm uppercase tracking-widest text-slate-500">Create account</p>
+      <h1 class="text-3xl font-semibold text-slate-900">Join Leadgen</h1>
+      <p class="text-slate-600 mt-1">Pick your role to get the right workspace.</p>
+    </div>
+
+    <%= form_with model: resource, as: resource_name, url: registration_path(resource_name), data: { turbo: false }, class: "space-y-5" do |f| %>
+      <% if resource.errors.any? %>
+        <div class="rounded-lg border border-rose-100 bg-rose-50 px-4 py-3 text-rose-700">
+          <div class="font-semibold mb-2"><%= pluralize(resource.errors.count, "error") %> prevented this account from being saved:</div>
+          <ul class="list-disc list-inside space-y-1">
+            <% resource.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="space-y-2">
+        <%= f.label :email, class: "block text-sm font-medium text-slate-700" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", required: true, class: "w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <%= f.label :password, class: "block text-sm font-medium text-slate-700" %>
+          <% if @minimum_password_length %>
+            <span class="text-xs text-slate-500"><%= @minimum_password_length %> characters min</span>
+          <% end %>
+        </div>
+        <%= f.password_field :password, autocomplete: "new-password", required: true, class: "w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+      </div>
+
+      <div class="space-y-2">
+        <%= f.label :password_confirmation, class: "block text-sm font-medium text-slate-700" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", required: true, class: "w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+      </div>
+
+      <fieldset class="space-y-3 rounded-lg border border-slate-200 px-4 py-3">
+        <legend class="text-sm font-medium text-slate-700">Sign up as</legend>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <% User.roles.keys.each do |role| %>
+            <label class="flex items-center gap-3 rounded-lg border border-slate-200 px-3 py-2 hover:border-slate-400 cursor-pointer">
+              <%= f.radio_button :role, role, checked: role == "agent", class: "text-slate-700 focus:ring-slate-400" %>
+              <div>
+                <div class="font-medium text-slate-800"><%= role.titleize %></div>
+                <p class="text-xs text-slate-500"><%= role == "admin" ? "Manage the workspace" : "Handle day-to-day tasks" %></p>
+              </div>
+            </label>
+          <% end %>
+        </div>
+      </fieldset>
+
+      <div class="flex items-center justify-between">
+        <%= link_to "Log in instead", new_session_path(resource_name), class: "text-sm text-slate-600 hover:text-slate-900" %>
+        <%= f.submit "Create account", class: "inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-white font-semibold shadow-sm hover:bg-slate-800 transition" %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="hidden lg:block relative">
+    <div class="absolute inset-4 rounded-2xl bg-gradient-to-br from-slate-900/20 to-slate-900/5 blur-2xl"></div>
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80" alt="Scenic placeholder" class="relative rounded-2xl h-full w-full object-cover shadow-xl border border-slate-100" />
+  </div>
+</div>

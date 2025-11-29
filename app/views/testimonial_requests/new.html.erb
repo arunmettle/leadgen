@@ -1,0 +1,36 @@
+<div class="max-w-3xl mx-auto space-y-6">
+  <div>
+    <p class="text-sm uppercase tracking-widest text-slate-500">Testimonials</p>
+    <h1 class="text-3xl font-semibold text-slate-900">New testimonial request</h1>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+    <%= form_with model: [:profile, @testimonial_request], data: { turbo: false }, class: "space-y-6" do |f| %>
+      <% if @testimonial_request.errors.any? %>
+        <div class="rounded-lg border border-rose-100 bg-rose-50 px-4 py-3 text-rose-700">
+          <div class="font-semibold mb-2"><%= pluralize(@testimonial_request.errors.count, "error") %> prevented this request from saving:</div>
+          <ul class="list-disc list-inside space-y-1">
+            <% @testimonial_request.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="space-y-2">
+        <%= f.label :client_name, class: "block text-sm font-medium text-slate-700" %>
+        <%= f.text_field :client_name, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+      </div>
+
+      <div class="space-y-2">
+        <%= f.label :client_email, class: "block text-sm font-medium text-slate-700" %>
+        <%= f.email_field :client_email, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+      </div>
+
+      <div class="flex items-center justify-end gap-3">
+        <%= link_to "Back", profile_testimonial_requests_path, class: "text-sm text-slate-600 hover:text-slate-900" %>
+        <%= f.submit "Create request", class: "inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-white font-semibold shadow-sm hover:bg-slate-800 transition" %>
+      </div>
+    <% end %>
+  </div>
+</div>

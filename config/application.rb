@@ -11,6 +11,13 @@ module Leadgen
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
 
+    # Use MiniMagick for Active Storage variants to avoid a system libvips dependency.
+    config.active_storage.variant_processor = :mini_magick
+
+    # Autoload and eager load service objects (AiLeadScorer, AiFunnelBuilder, etc.)
+    config.autoload_paths << Rails.root.join("app/services")
+    config.eager_load_paths << Rails.root.join("app/services")
+
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.

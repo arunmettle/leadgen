@@ -1,2 +1,33 @@
-<h1>Home#index</h1>
-<p>Find me in app/views/home/index.html.erb</p>
+<section class="space-y-4">
+  <div>
+    <p class="text-sm uppercase tracking-widest text-slate-500">Agent</p>
+    <h1 class="text-2xl font-semibold text-slate-900">Welcome to home page, agent.</h1>
+    <p class="text-slate-600 mt-1">You are signed in as <%= current_user.email %>.</p>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+      <p class="text-sm font-semibold text-slate-800">Next steps</p>
+      <p class="text-sm text-slate-600 mt-1">Start by exploring your tasks or messages.</p>
+    </div>
+    <div class="rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+      <p class="text-sm font-semibold text-slate-800">Need help?</p>
+      <p class="text-sm text-slate-600 mt-1">Reach out to your admin for access or support.</p>
+    </div>
+  </div>
+
+  <% if current_user.profile&.slug.present? %>
+    <div class="rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+      <p class="text-sm font-semibold text-slate-800">Public portfolio</p>
+      <p class="text-sm text-slate-600 mt-1">Your public link: <%= link_to "/a/#{current_user.profile.slug}", public_profile_link(current_user.profile.slug), class: "text-slate-900 underline hover:text-slate-700" %></p>
+    </div>
+  <% end %>
+
+  <div class="rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+    <p class="text-sm font-semibold text-slate-800">Testimonials</p>
+    <p class="text-sm text-slate-600 mt-1">Request feedback from clients and track responses.</p>
+    <div class="mt-2">
+      <%= link_to "Create/track testimonial requests", profile_testimonial_requests_path, class: "inline-flex items-center rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white hover:bg-slate-800 transition" %>
+    </div>
+  </div>
+</section>

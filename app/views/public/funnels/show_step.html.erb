@@ -1,0 +1,99 @@
+<div class="max-w-4xl mx-auto space-y-6 py-10">
+  <% if params[:preview].present? %>
+    <div class="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-amber-800 text-sm text-center">
+      Preview mode — submissions are not stored.
+    </div>
+  <% end %>
+  <div class="space-y-2 text-center">
+    <p class="text-sm uppercase tracking-widest text-slate-500">Step <%= @current_step_number %> of <%= @total_steps %></p>
+    <div class="h-2 w-full max-w-md mx-auto rounded-full bg-slate-200 overflow-hidden">
+      <div class="h-full bg-slate-900" style="width: <%= @progress_percent %>%"></div>
+    </div>
+    <h1 class="text-3xl font-semibold text-slate-900"><%= @funnel_step.title %></h1>
+    <% if @funnel_step.description.present? %>
+      <p class="text-slate-600"><%= @funnel_step.description %></p>
+    <% end %>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 space-y-6">
+    <%= form_with url: public_funnel_step_link(@funnel, @funnel_step.position, preview: params[:preview]), method: :post, data: { turbo: false }, class: "space-y-6" do %>
+      <div class="space-y-5">
+        <% @funnel_step.form_fields.each do |field| %>
+          <div class="space-y-2">
+            <label class="flex items-center gap-1 text-sm font-semibold text-slate-800">
+              <span><%= field.label %></span>
+              <% if field.required? %>
+                <span class="text-rose-500">*</span>
+              <% end %>
+            </label>
+            <% value = @stored_values[field.id.to_s] %>
+            <% case field.field_type %>
+            <% when "textarea" %>
+              <%= text_area_tag "fields[#{field.id}]", value, rows: 4, class: "w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+            <% when "select" %>
+              <% opts = (field.options || "").split(/\r?\n/).reject(&:blank?) %>
+              <%= select_tag "fields[#{field.id}]", options_for_select(opts, value), include_blank: !field.required?, class: "w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+            <% when "radio" %>
+              <% opts = (field.options || "").split(/\r?\n/).reject(&:blank?) %>
+              <div class="space-y-2">
+                <% opts.each do |opt| %>
+                  <label class="flex items-center gap-2 text-sm text-slate-700">
+                    <%= radio_button_tag "fields[#{field.id}]", opt, value == opt, class: "text-slate-700 focus:ring-slate-400" %>
+                    <span><%= opt %></span>
+                  </label>
+                <% end %>
+              </div>
+            <% when "checkbox" %>
+              <% opts = (field.options || "").split(/\r?\n/).reject(&:blank?) %>
+              <% if opts.any? %>
+                <% selected = Array(value) %>
+                <div class="space-y-2">
+                  <% opts.each do |opt| %>
+                    <label class="flex items-center gap-2 text-sm text-slate-700">
+                      <%= check_box_tag "fields[#{field.id}][]", opt, selected.include?(opt), class: "rounded border-slate-300 text-slate-700 focus:ring-slate-400" %>
+                      <span><%= opt %></span>
+                    </label>
+                  <% end %>
+                </div>
+              <% else %>
+                <label class="flex items-center gap-2 text-sm text-slate-700">
+                  <%= check_box_tag "fields[#{field.id}]", "1", value.present?, class: "rounded border-slate-300 text-slate-700 focus:ring-slate-400" %>
+                  <span>Yes</span>
+                </label>
+              <% end %>
+            <% when "email" %>
+              <%= email_field_tag "fields[#{field.id}]", value, class: "w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+            <% when "phone" %>
+              <%= telephone_field_tag "fields[#{field.id}]", value, class: "w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+            <% when "number" %>
+              <%= number_field_tag "fields[#{field.id}]", value, class: "w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+            <% when "date" %>
+              <%= date_field_tag "fields[#{field.id}]", value, class: "w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+            <% else %>
+              <%= text_field_tag "fields[#{field.id}]", value, class: "w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+            <% end %>
+
+            <% if field.help_text.present? %>
+              <p class="text-xs text-slate-500"><%= field.help_text %></p>
+            <% end %>
+
+            <% if @errors[field.id] %>
+              <p class="text-xs text-rose-700"><%= @errors[field.id] %></p>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <% if @previous_step %>
+          <%= link_to "Back", public_funnel_step_link(@funnel, @previous_step.position, preview: params[:preview]), class: "inline-flex items-center justify-center rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:text-slate-900 hover:border-slate-300 transition" %>
+        <% else %>
+          <span></span>
+        <% end %>
+        <button type="submit" class="inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-white font-semibold shadow-sm hover:bg-slate-800 transition">
+          <%= @current_step_number == @total_steps ? "Submit" : "Next step" %>
+        </button>
+      </div>
+    <% end %>
+  </div>
+</div>

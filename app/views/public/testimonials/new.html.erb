@@ -1,0 +1,81 @@
+<div class="max-w-2xl mx-auto space-y-6 py-10">
+  <div class="text-center space-y-3">
+    <% if @profile.profile_photo.attached? %>
+      <%= image_tag @profile.profile_photo.variant(resize_to_fill: [120, 120]).processed, class: "mx-auto h-28 w-28 rounded-full object-cover border border-slate-200" %>
+    <% else %>
+      <div class="mx-auto h-28 w-28 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 border border-slate-200 text-sm">No photo</div>
+    <% end %>
+    <div>
+      <p class="text-sm uppercase tracking-widest text-slate-500">Testimonial</p>
+      <h1 class="text-2xl font-semibold text-slate-900">Share your experience with <%= @profile.display_name %></h1>
+      <p class="text-slate-600">Your feedback helps others trust and work with <%= @profile.display_name %>.</p>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+    <%= form_with model: @testimonial, url: url_for(controller: "public/testimonials", action: :create, token: params[:token]), method: :post, data: { turbo: false }, class: "space-y-6" do |f| %>
+      <% if @testimonial.errors.any? %>
+        <div class="rounded-lg border border-rose-100 bg-rose-50 px-4 py-3 text-rose-700">
+          <div class="font-semibold mb-2"><%= pluralize(@testimonial.errors.count, "error") %> prevented this testimonial from saving:</div>
+          <ul class="list-disc list-inside space-y-1">
+            <% @testimonial.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="space-y-2">
+        <%= f.label :client_name, "Name or initials", class: "block text-sm font-medium text-slate-700" %>
+        <%= f.text_field :client_name, value: @testimonial.client_name, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+      </div>
+
+      <div class="space-y-2">
+        <%= f.label :rating, class: "block text-sm font-medium text-slate-700" %>
+        <%= f.hidden_field :rating, id: "testimonial_rating", value: @testimonial.rating || 5 %>
+        <div class="flex items-center gap-2" data-controller="stars" data-stars-target="wrapper">
+          <% 1.upto(5) do |i| %>
+            <button type="button"
+                    class="text-3xl transition"
+                    data-action="click->stars#choose"
+                    data-stars-value="<%= i %>"
+                    aria-label="Rate <%= i %> star<%= 's' if i > 1 %>">☆</button>
+          <% end %>
+        </div>
+        <p class="text-xs text-slate-500">Tap a star to set your rating.</p>
+      </div>
+
+      <div class="space-y-2">
+        <%= f.label :body, "Your feedback", class: "block text-sm font-medium text-slate-700" %>
+        <%= f.text_area :body, rows: 4, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+      </div>
+
+      <div class="flex justify-end">
+        <%= f.submit "Submit testimonial", class: "inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-white font-semibold shadow-sm hover:bg-slate-800 transition" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const hidden = document.getElementById("testimonial_rating");
+    const buttons = Array.from(document.querySelectorAll('[data-stars-value]'));
+    const renderStars = (val) => {
+      buttons.forEach(btn => {
+        const starVal = parseInt(btn.dataset.starsValue, 10);
+        btn.textContent = starVal <= val ? "★" : "☆";
+        btn.classList.toggle("text-amber-500", starVal <= val);
+        btn.classList.toggle("text-slate-300", starVal > val);
+      });
+    };
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const val = parseInt(btn.dataset.starsValue, 10);
+        hidden.value = val;
+        renderStars(val);
+      });
+    });
+    renderStars(parseInt(hidden.value || 5, 10));
+  });
+</script>

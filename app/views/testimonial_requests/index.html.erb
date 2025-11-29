@@ -1,0 +1,38 @@
+<div class="max-w-4xl mx-auto space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <p class="text-sm uppercase tracking-widest text-slate-500">Testimonials</p>
+      <h1 class="text-3xl font-semibold text-slate-900">Testimonial requests</h1>
+      <p class="text-slate-600 mt-1">Create and share links to collect client feedback.</p>
+    </div>
+    <%= link_to "New request", new_profile_testimonial_request_path, class: "inline-flex items-center rounded-lg bg-slate-900 px-4 py-2 text-white font-semibold shadow-sm hover:bg-slate-800 transition" %>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100">
+    <% if @testimonial_requests.any? %>
+      <ul class="divide-y divide-slate-100">
+        <% @testimonial_requests.each do |req| %>
+          <li class="p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="text-sm font-semibold text-slate-800"><%= req.client_name.presence || "Request" %></div>
+              <span class="text-xs uppercase tracking-wide text-slate-500"><%= req.status %></span>
+            </div>
+            <% if req.client_email.present? %>
+              <p class="text-sm text-slate-600">Client email: <%= req.client_email %></p>
+            <% end %>
+            <p class="text-xs text-slate-500">Created: <%= req.created_at.to_fs(:long) %></p>
+            <div class="text-sm text-slate-700 space-y-1">
+              <p>Link: <%= link_to req.public_url, req.public_url, class: "text-slate-900 underline hover:text-slate-700 break-all" %></p>
+              <button type="button" class="inline-flex items-center rounded-lg bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-800 hover:bg-slate-200 transition"
+                      onclick="navigator.clipboard && navigator.clipboard.writeText('<%= req.public_url %>');">
+                Copy link
+              </button>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <div class="p-6 text-center text-slate-500">No testimonial requests yet.</div>
+    <% end %>
+  </div>
+</div>

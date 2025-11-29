@@ -1,0 +1,36 @@
+<div class="max-w-3xl mx-auto space-y-6">
+  <div class="flex items-center justify-between">
+    <nav class="text-sm text-slate-600 flex items-center gap-2">
+      <%= link_to "Funnels", funnels_path, class: "hover:text-slate-900" %>
+      <span>/</span>
+      <span class="text-slate-900 font-semibold">AI builder (preview)</span>
+    </nav>
+    <%= link_to "Back", funnels_path, class: "inline-flex items-center rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:text-slate-900 hover:border-slate-300 transition" %>
+  </div>
+
+  <div>
+    <p class="text-sm uppercase tracking-widest text-slate-500">Funnels</p>
+    <h1 class="text-3xl font-semibold text-slate-900">Generate a funnel with AI</h1>
+    <p class="text-slate-600 mt-1">Describe the funnel you want. We’ll draft the title, description, and questions.</p>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 space-y-6">
+    <div class="rounded-lg border border-amber-100 bg-amber-50 px-4 py-3 text-amber-800 text-sm">
+      Sneak peek: AI funnel builder is on the way. This view is read-only for now; generation will be enabled soon.
+    </div>
+
+    <%= form_with url: "#", data: { turbo: false }, class: "space-y-6" do %>
+      <div>
+        <label for="prompt" class="block text-sm font-medium text-slate-700">Describe your funnel</label>
+        <textarea name="prompt" id="prompt" rows="6" class="mt-2 w-full rounded-lg border border-slate-200 px-3 py-2 bg-slate-50 text-slate-500" placeholder="Example: A home buyer intake funnel for coastal properties, ask budget, timeline, and preferred suburbs." disabled></textarea>
+      </div>
+
+      <div class="flex items-center justify-end gap-3">
+        <%= link_to "Back", funnels_path, class: "inline-flex items-center justify-center rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:text-slate-900 hover:border-slate-300 transition" %>
+        <button type="button" class="inline-flex items-center justify-center rounded-lg bg-slate-200 px-4 py-2 text-slate-500 font-semibold shadow-sm cursor-not-allowed">
+          Generate with AI (coming soon)
+        </button>
+      </div>
+    <% end %>
+  </div>
+</div>

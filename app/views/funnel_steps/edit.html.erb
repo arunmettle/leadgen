@@ -1,0 +1,93 @@
+<div class="max-w-3xl mx-auto space-y-6">
+  <nav class="text-sm text-slate-600 flex items-center gap-2">
+    <%= link_to "Funnels", funnels_path, class: "hover:text-slate-900" %>
+    <span>/</span>
+    <%= link_to @funnel.title, funnel_funnel_steps_path(@funnel), class: "hover:text-slate-900" %>
+    <span>/</span>
+    <span class="text-slate-900 font-semibold">Edit step</span>
+  </nav>
+
+  <div>
+    <p class="text-sm uppercase tracking-widest text-slate-500">Funnel steps</p>
+    <h1 class="text-3xl font-semibold text-slate-900">Edit step</h1>
+    <p class="text-slate-600 mt-1"><%= @funnel.title %></p>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+    <%= form_with model: [@funnel, @funnel_step], data: { turbo: false }, class: "space-y-6" do |f| %>
+      <% if @funnel_step.errors.any? %>
+        <div class="rounded-lg border border-rose-100 bg-rose-50 px-4 py-3 text-rose-700">
+          <div class="font-semibold mb-2"><%= pluralize(@funnel_step.errors.count, "error") %> prevented this step from saving:</div>
+          <ul class="list-disc list-inside space-y-1">
+            <% @funnel_step.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div>
+        <%= f.label :title, class: "block text-sm font-medium text-slate-700" %>
+        <%= f.text_field :title, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200", required: true %>
+      </div>
+
+      <div>
+        <%= f.label :description, class: "block text-sm font-medium text-slate-700" %>
+        <%= f.text_area :description, rows: 3, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <%= link_to "Back", funnel_funnel_steps_path(@funnel), class: "text-sm text-slate-600 hover:text-slate-900" %>
+        <%= f.submit "Save changes", class: "inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-white font-semibold shadow-sm hover:bg-slate-800 transition" %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 class="text-xl font-semibold text-slate-900">Fields</h2>
+      <%= link_to "Add field", new_funnel_funnel_step_form_field_path(@funnel, @funnel_step), class: "inline-flex items-center rounded-lg bg-slate-900 px-3 py-2 text-white text-sm font-semibold hover:bg-slate-800 transition" %>
+    </div>
+    <p class="text-xs text-slate-500">Keep each step concise—aim for ~4 fields.</p>
+    <% if @funnel_step.form_fields.any? %>
+      <div class="space-y-3">
+        <% @funnel_step.form_fields.each do |field| %>
+          <div class="rounded-lg border border-slate-100 bg-slate-50 p-4 flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <p class="text-xs uppercase tracking-widest text-slate-500">Position <%= field.position %> • <%= field.field_type %></p>
+              <p class="text-sm font-semibold text-slate-800 flex items-center gap-2">
+                <span><%= field.label %></span>
+                <% if field.required? %>
+                  <span class="rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-semibold text-rose-700">Required</span>
+                <% else %>
+                  <span class="rounded-full bg-slate-200 px-2 py-0.5 text-[11px] font-semibold text-slate-700">Optional</span>
+                <% end %>
+              </p>
+              <% if field.placeholder.present? %>
+                <p class="text-xs text-slate-500">Placeholder: <%= field.placeholder %></p>
+              <% end %>
+              <% if field.help_text.present? %>
+                <p class="text-xs text-slate-500">Help: <%= field.help_text %></p>
+              <% end %>
+              <% if field.options.present? %>
+                <p class="text-xs text-slate-500">Options: <%= field.options %></p>
+              <% end %>
+            </div>
+            <div class="flex items-center gap-2 text-sm">
+              <% if field != @funnel_step.form_fields.first %>
+                <%= button_to "Move up", move_up_funnel_funnel_step_form_field_path(@funnel, @funnel_step, field), method: :post, class: "rounded-md bg-slate-100 px-3 py-1 font-semibold text-slate-800 hover:bg-slate-200 transition" %>
+              <% end %>
+              <% if field != @funnel_step.form_fields.last %>
+                <%= button_to "Move down", move_down_funnel_funnel_step_form_field_path(@funnel, @funnel_step, field), method: :post, class: "rounded-md bg-slate-100 px-3 py-1 font-semibold text-slate-800 hover:bg-slate-200 transition" %>
+              <% end %>
+              <%= link_to "Edit", edit_funnel_funnel_step_form_field_path(@funnel, @funnel_step, field), class: "rounded-md bg-slate-100 px-3 py-1 font-semibold text-slate-800 hover:bg-slate-200 transition" %>
+              <%= button_to "Delete", funnel_funnel_step_form_field_path(@funnel, @funnel_step, field), method: :delete, data: { confirm: "Delete this field?" }, class: "rounded-md bg-rose-100 px-3 py-1 font-semibold text-rose-700 hover:bg-rose-200 transition" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-sm text-slate-500">No fields yet.</p>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+<div class="max-w-4xl mx-auto space-y-6">
+  <div class="flex items-center justify-between">
+    <nav class="text-sm text-slate-600 flex items-center gap-2">
+      <%= link_to "Home", root_path, class: "hover:text-slate-900" %>
+      <span>/</span>
+      <span class="text-slate-900 font-semibold">Funnels</span>
+    </nav>
+    <%= link_to "Back", root_path, class: "inline-flex items-center rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:text-slate-900 hover:border-slate-300 transition" %>
+  </div>
+
+  <div class="flex items-center justify-between">
+    <div>
+      <p class="text-sm uppercase tracking-widest text-slate-500">Funnels</p>
+      <h1 class="text-3xl font-semibold text-slate-900">Your funnels</h1>
+      <p class="text-slate-600 mt-1">Create and manage your marketing funnels.</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <%= link_to "AI funnel (coming soon)", new_ai_funnels_path, class: "inline-flex items-center rounded-lg bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-200 transition" %>
+      <%= link_to "New funnel", new_funnel_path, class: "inline-flex items-center rounded-lg bg-slate-900 px-4 py-2 text-white font-semibold shadow-sm hover:bg-slate-800 transition" %>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100">
+    <% if @funnels.any? %>
+      <ul class="divide-y divide-slate-100">
+        <% @funnels.each do |funnel| %>
+          <li class="p-4 flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <p class="text-lg font-semibold text-slate-900"><%= funnel.title %></p>
+              <p class="text-sm text-slate-600 mt-1"><%= funnel.description.presence || "No description" %></p>
+              <p class="text-xs text-slate-500 mt-1">Public link: /f/<%= funnel.public_slug %></p>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <span class="text-xs text-slate-500"><%= funnel.created_at.strftime("%b %d, %Y") %></span>
+              <% if current_user.admin? || funnel.user_id == current_user.id %>
+                <%= link_to "Steps", funnel_funnel_steps_path(funnel), class: "rounded-md bg-slate-100 px-3 py-1 font-semibold text-slate-800 hover:bg-slate-200 transition" %>
+                <%= link_to "Analytics", funnel_path(funnel), class: "rounded-md bg-slate-100 px-3 py-1 font-semibold text-slate-800 hover:bg-slate-200 transition" %>
+                <%= link_to "Edit", edit_funnel_path(funnel), class: "rounded-md bg-slate-100 px-3 py-1 font-semibold text-slate-800 hover:bg-slate-200 transition" %>
+                <%= link_to "Preview", public_funnel_step_link(funnel, funnel.funnel_steps.minimum(:position) || 1, preview: 1), target: "_blank", rel: "noopener", class: "rounded-md bg-slate-900 px-3 py-1 font-semibold text-white hover:bg-slate-800 transition" %>
+                <%= button_to "Delete", funnel_path(funnel), method: :delete, data: { confirm: "Delete this funnel?" }, class: "rounded-md bg-rose-100 px-3 py-1 font-semibold text-rose-700 hover:bg-rose-200 transition" %>
+              <% end %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <div class="p-6 text-center text-slate-500">
+        No funnels yet. <%= link_to "Create one", new_funnel_path, class: "text-slate-900 font-semibold hover:underline" %>.
+      </div>
+    <% end %>
+  </div>
+</div>

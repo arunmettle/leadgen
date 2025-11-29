@@ -1,0 +1,11 @@
+<div class="max-w-3xl mx-auto space-y-6">
+  <div>
+    <p class="text-sm uppercase tracking-widest text-slate-500">Form fields</p>
+    <h1 class="text-3xl font-semibold text-slate-900">Edit field</h1>
+    <p class="text-slate-600 mt-1"><%= @funnel.title %> — <%= @funnel_step.title %></p>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+    <%= render "form_fields/form" %>
+  </div>
+</div>

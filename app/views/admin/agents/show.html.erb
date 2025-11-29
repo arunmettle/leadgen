@@ -1,0 +1,57 @@
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <p class="text-sm uppercase tracking-widest text-slate-300">Admin</p>
+      <h1 class="text-3xl font-semibold text-white"><%= @user.profile&.display_name || @user.email %></h1>
+      <p class="text-slate-200 mt-1"><%= @user.role.titleize %> • <%= @user.active? ? "Active" : "Inactive" %></p>
+    </div>
+    <%= link_to "Edit", edit_admin_agent_path(@user), class: "rounded-lg bg-white/10 px-4 py-2 text-slate-50 font-semibold hover:bg-white/20 transition" %>
+  </div>
+
+  <div class="bg-slate-800/60 border border-white/10 rounded-xl shadow-lg p-6 grid gap-6 lg:grid-cols-[240px,1fr] items-start">
+    <div class="space-y-4">
+      <% profile = @user.profile %>
+      <% if profile&.profile_photo&.attached? %>
+        <%= image_tag profile.profile_photo.variant(resize_to_fill: [200, 200]), class: "h-48 w-48 rounded-2xl object-cover border border-white/10" %>
+      <% else %>
+        <div class="h-48 w-48 rounded-2xl bg-white/10 flex items-center justify-center text-slate-200 border border-white/10">No photo</div>
+      <% end %>
+      <div class="text-sm text-slate-200 space-y-2">
+        <p><span class="font-semibold">Email:</span> <%= @user.email %></p>
+        <p><span class="font-semibold">Public email:</span> <%= profile&.email.presence || "—" %></p>
+        <p><span class="font-semibold">Phone:</span> <%= profile&.phone_number.presence || "—" %></p>
+      </div>
+    </div>
+
+    <div class="grid gap-4 text-slate-100 text-sm">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-slate-300">Tagline</p>
+        <p class="text-lg font-semibold"><%= profile&.tagline.presence || "Not set" %></p>
+      </div>
+      <div>
+        <p class="text-xs uppercase tracking-widest text-slate-300">Bio</p>
+        <p class="mt-1 leading-relaxed"><%= profile&.bio.presence || "Not set" %></p>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-slate-300">License</p>
+          <p class="mt-1"><%= profile&.license_number.presence || "Not set" %></p>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-widest text-slate-300">Service areas</p>
+          <p class="mt-1"><%= profile&.service_areas.presence || "Not set" %></p>
+        </div>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-slate-300">Website</p>
+          <p class="mt-1"><%= profile&.website_url.presence || "Not set" %></p>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-widest text-slate-300">Public</p>
+          <p class="mt-1"><%= profile&.is_public? ? "Yes" : "No" %></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

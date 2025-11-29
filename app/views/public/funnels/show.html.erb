@@ -1,0 +1,50 @@
+<div class="max-w-3xl mx-auto space-y-6 py-8">
+  <div class="text-center space-y-2">
+    <p class="text-sm uppercase tracking-widest text-slate-500">Lead form</p>
+    <h1 class="text-3xl font-semibold text-slate-900"><%= @funnel.title %></h1>
+    <p class="text-slate-600"><%= @funnel.description %></p>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 space-y-6">
+    <%= form_with model: @lead, scope: :lead, url: "/f/#{@funnel.public_slug}", method: :post, data: { turbo: false }, class: "space-y-6" do |f| %>
+      <% if @lead.errors.any? %>
+        <div class="rounded-lg border border-rose-100 bg-rose-50 px-4 py-3 text-rose-700">
+          <div class="font-semibold mb-2"><%= pluralize(@lead.errors.count, "error") %> prevented submission:</div>
+          <ul class="list-disc list-inside space-y-1">
+            <% @lead.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <%= f.label :name, class: "block text-sm font-medium text-slate-700" %>
+          <%= f.text_field :name, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+        </div>
+        <div>
+          <%= f.label :email, class: "block text-sm font-medium text-slate-700" %>
+          <%= f.email_field :email, required: true, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+        </div>
+        <div>
+          <%= f.label :phone, class: "block text-sm font-medium text-slate-700" %>
+          <%= f.telephone_field :phone, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <% @questions.each do |question| %>
+          <div>
+            <label class="block text-sm font-medium text-slate-800 mb-1"><%= question.body %></label>
+            <%= text_field_tag "answers[#{question.id}]", nil, class: "w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="flex justify-end">
+        <%= f.submit "Submit", class: "inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-white font-semibold shadow-sm hover:bg-slate-800 transition" %>
+      </div>
+    <% end %>
+  </div>
+</div>

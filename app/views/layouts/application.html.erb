@@ -20,12 +20,52 @@
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <p class="notice"><%= notice %></p>
-    <p class="alert"><%= alert %></p>
-    <%= yield %>
+  <body class="bg-slate-50 text-slate-900 min-h-screen">
+    <div class="max-w-5xl mx-auto px-4 py-8 font-display">
+      <header class="flex items-center justify-between mb-8">
+        <div class="text-xl font-semibold">Leadgen</div>
+        <% if user_signed_in? %>
+          <div class="flex items-center gap-4 text-sm text-slate-600">
+            <nav class="hidden sm:flex items-center gap-3">
+              <%= link_to "Home", root_path, class: "hover:text-slate-900" %>
+              <%= link_to "Funnels", funnels_path, class: "hover:text-slate-900" %>
+              <%= link_to "Profile", profile_path, class: "hover:text-slate-900" %>
+              <%= link_to profile_testimonials_path, class: "hover:text-slate-900 relative" do %>
+                <span>Testimonials</span>
+                <% if pending_testimonials_count.positive? %>
+                  <span class="ml-1 inline-flex items-center justify-center rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-700"><%= pending_testimonials_count %></span>
+                <% end %>
+              <% end %>
+            </nav>
+            <span><%= current_user.email %></span>
+            <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "text-slate-700 hover:text-slate-900" %>
+          </div>
+        <% else %>
+          <div class="flex items-center gap-3 text-sm text-slate-600">
+            <%= link_to "Log in", new_session_path(:user), class: "hover:text-slate-900" %>
+            <%= link_to "Sign up", new_registration_path(:user), class: "rounded-lg bg-slate-900 px-3 py-1 text-white font-semibold hover:bg-slate-800" %>
+          </div>
+        <% end %>
+      </header>
+
+      <main class="bg-white shadow-sm rounded-xl border border-slate-100 p-6">
+        <%= yield %>
+      </main>
+    </div>
   </body>
 </html>

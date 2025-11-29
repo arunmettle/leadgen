@@ -1,0 +1,60 @@
+<div class="max-w-5xl mx-auto space-y-6">
+  <div class="flex items-center justify-between">
+    <nav class="text-sm text-slate-600 flex items-center gap-2">
+      <%= link_to "Funnels", funnels_path, class: "hover:text-slate-900" %>
+      <span>/</span>
+      <span class="text-slate-900 font-semibold">Analytics</span>
+    </nav>
+    <%= link_to "Back", funnels_path, class: "inline-flex items-center rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:text-slate-900 hover:border-slate-300 transition" %>
+  </div>
+
+  <div class="flex items-center justify-between">
+    <div>
+      <p class="text-sm uppercase tracking-widest text-slate-500">Funnel Analytics</p>
+      <h1 class="text-3xl font-semibold text-slate-900"><%= @funnel.title %></h1>
+      <p class="text-slate-600 mt-1"><%= @funnel.description %></p>
+    </div>
+    <div class="flex items-center gap-3">
+      <%= link_to "Steps", funnel_funnel_steps_path(@funnel), class: "rounded-md bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-200 transition" %>
+      <%= link_to "Preview", public_funnel_step_link(@funnel, @funnel.funnel_steps.minimum(:position) || 1, preview: 1), target: "_blank", rel: "noopener", class: "rounded-md bg-slate-900 px-3 py-2 text-sm font-semibold text-white hover:bg-slate-800 transition" %>
+      <%= link_to "Edit", edit_funnel_path(@funnel), class: "rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 transition" %>
+    </div>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-3">
+    <div class="rounded-xl border border-slate-100 bg-white shadow-sm p-4">
+      <p class="text-sm text-slate-500">Total leads</p>
+      <p class="text-3xl font-semibold text-slate-900"><%= @total_leads %></p>
+    </div>
+    <div class="rounded-xl border border-slate-100 bg-white shadow-sm p-4">
+      <p class="text-sm text-slate-500">Leads this week</p>
+      <p class="text-3xl font-semibold text-slate-900"><%= @leads_this_week %></p>
+    </div>
+    <div class="rounded-xl border border-slate-100 bg-white shadow-sm p-4">
+      <p class="text-sm text-slate-500">Average AI score</p>
+      <p class="text-3xl font-semibold text-slate-900"><%= @average_score.present? ? @average_score : "—" %></p>
+    </div>
+  </div>
+
+  <div class="rounded-2xl border border-slate-100 bg-white shadow-sm p-6 space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 class="text-xl font-semibold text-slate-900">Top leads</h2>
+      <p class="text-sm text-slate-500">Highest AI scores</p>
+    </div>
+    <% if @top_leads.any? %>
+      <ul class="space-y-3">
+        <% @top_leads.each do |lead| %>
+          <li class="rounded-lg border border-slate-100 bg-slate-50 p-3 flex items-center justify-between">
+            <div>
+              <p class="text-sm font-semibold text-slate-800"><%= lead.name.presence || "Lead ##{lead.id}" %></p>
+              <p class="text-xs text-slate-600"><%= lead.email %></p>
+            </div>
+            <span class="rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white">Score: <%= lead.score %></span>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="text-sm text-slate-500">No scored leads yet.</p>
+    <% end %>
+  </div>
+</div>

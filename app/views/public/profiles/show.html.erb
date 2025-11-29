@@ -1,0 +1,65 @@
+<div class="max-w-5xl mx-auto space-y-8 py-10">
+  <div class="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 sm:p-10">
+    <div class="grid gap-8 lg:grid-cols-2 items-center">
+      <div class="space-y-4">
+        <div class="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+          <%= @profile.service_areas.presence || "Local Expert" %>
+        </div>
+        <div class="space-y-2">
+          <h1 class="text-4xl font-bold text-slate-900"><%= @profile.display_name %></h1>
+          <p class="text-lg text-slate-600"><%= @profile.tagline.presence || "Real Estate Agent" %></p>
+        </div>
+        <% if @profile.service_areas.present? %>
+          <p class="text-sm text-slate-500">Serving: <%= @profile.service_areas %></p>
+        <% end %>
+        <% if @primary_funnel.present? %>
+          <% start_position = @primary_funnel.funnel_steps.minimum(:position) || 1 %>
+          <% cta_label = @profile.primary_cta_text.presence || "Get started" %>
+          <%= link_to cta_label, public_funnel_step_link(@primary_funnel, start_position), class: "inline-flex items-center justify-center rounded-full bg-slate-900 px-5 py-3 text-white font-semibold shadow-sm hover:bg-slate-800 transition" %>
+        <% else %>
+          <p class="text-sm text-slate-400 italic">Primary funnel coming soon.</p>
+        <% end %>
+      </div>
+      <div class="flex flex-col items-center gap-3">
+        <% if @profile.profile_photo.attached? %>
+          <%= image_tag @profile.profile_photo.variant(resize_to_fill: [220, 220]).processed, class: "h-56 w-56 rounded-full object-cover border-4 border-slate-100 shadow-md" %>
+        <% else %>
+          <div class="h-56 w-56 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 border-4 border-slate-100 shadow-md text-sm">No photo</div>
+        <% end %>
+        <span class="inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">Local Expert</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 space-y-4">
+    <h2 class="text-xl font-semibold text-slate-900">About</h2>
+    <p class="text-slate-700 leading-relaxed"><%= @profile.bio.presence || "No bio added yet." %></p>
+  </div>
+
+  <% if @testimonials.any? %>
+    <div class="space-y-4">
+      <div class="flex items-center gap-2 text-amber-500 text-sm font-semibold">
+        <span>⭐</span>
+        <span><%= @profile.average_rating&.round(1) %> (<%= @profile.rating_count %> reviews)</span>
+      </div>
+      <h2 class="text-2xl font-semibold text-slate-900">Testimonials</h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <% @testimonials.each do |testimonial| %>
+          <div class="rounded-2xl border border-slate-100 bg-white shadow-sm p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <p class="text-sm font-semibold text-slate-800"><%= testimonial.client_name %></p>
+              <% if testimonial.rating.present? %>
+                <div class="text-amber-500 text-sm"><%= render_stars(testimonial.rating) %></div>
+              <% end %>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed"><%= testimonial.body %></p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% else %>
+    <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 text-slate-500 text-sm">
+      No reviews yet.
+    </div>
+  <% end %>
+</div>

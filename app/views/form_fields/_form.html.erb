@@ -1,0 +1,55 @@
+<%= form_with model: [@funnel, @funnel_step, @form_field], data: { turbo: false }, class: "space-y-6" do |f| %>
+  <% if @form_field.errors.any? %>
+    <div class="rounded-lg border border-rose-100 bg-rose-50 px-4 py-3 text-rose-700">
+      <div class="font-semibold mb-2"><%= pluralize(@form_field.errors.count, "error") %> prevented this field from saving:</div>
+      <ul class="list-disc list-inside space-y-1">
+        <% @form_field.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <%= f.label :label, class: "block text-sm font-medium text-slate-700" %>
+      <%= f.text_field :label, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200", required: true %>
+    </div>
+    <div>
+      <%= f.label :field_type, class: "block text-sm font-medium text-slate-700" %>
+    <%= f.select :field_type, %w[text textarea email phone number select radio checkbox date], {}, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+  </div>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <%= f.label :placeholder, class: "block text-sm font-medium text-slate-700" %>
+      <%= f.text_field :placeholder, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= f.label :help_text, class: "block text-sm font-medium text-slate-700" %>
+      <%= f.text_field :help_text, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+  </div>
+
+  <div>
+    <%= f.label :options, "Options (one per line for select/radio/checkbox)", class: "block text-sm font-medium text-slate-700" %>
+    <%= f.text_area :options, rows: 3, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <%= f.label :position, class: "block text-sm font-medium text-slate-700" %>
+      <%= f.number_field :position, class: "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div class="flex items-center gap-2 pt-6">
+      <%= f.check_box :required, class: "rounded border-slate-300 text-slate-700 focus:ring-slate-400" %>
+      <%= f.label :required, "Required", class: "text-sm font-medium text-slate-700" %>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-between">
+    <%= link_to "Back", edit_funnel_funnel_step_path(@funnel, @funnel_step), class: "text-sm text-slate-600 hover:text-slate-900" %>
+    <%= f.submit(@form_field.persisted? ? "Save changes" : "Create field", class: "inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-white font-semibold shadow-sm hover:bg-slate-800 transition") %>
+  </div>
+<% end %>
